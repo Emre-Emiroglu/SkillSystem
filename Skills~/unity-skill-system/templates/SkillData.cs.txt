@@ -1,0 +1,18 @@
+using UnityEngine;
+
+namespace SkillSystem.Runtime.Data
+{
+    [CreateAssetMenu(fileName = "__NAME__Data", menuName = "SkillSystem/SkillData/__NAME__Data")]
+    public sealed class __NAME__Data : SkillData
+    {
+        #region Fields
+        // TODO: tunable data, e.g.
+        // [Header("__NAME__ Data Fields")]
+        // [SerializeField, Min(0)] private int bonusValue = 10;
+        #endregion
+
+        #region Getters
+        // TODO: public int BonusValue => bonusValue;
+        #endregion
+    }
+}

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using SkillSystem.Runtime.Data;
 using SkillSystem.Runtime.Enums;
+using SkillSystem.Runtime.Interfaces;
 using UnityEngine;
 
 namespace SkillSystem.Runtime.Managers
@@ -118,8 +119,12 @@ namespace SkillSystem.Runtime.Managers
                 {
                     return Array.Empty<Type>();
                 }
-            }).FirstOrDefault(t => t.Name == expected);
+            }).FirstOrDefault(t => t.Name == expected && IsSkillLogicType(t));
         }
+        private static bool IsSkillLogicType(Type type) =>
+            type.IsClass && !type.IsAbstract && !type.ContainsGenericParameters &&
+            type.GetConstructor(Type.EmptyTypes) != null &&
+            type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(ISkillLogic<>));
         private static void InvokeMethod(object instance, string methodName, object[] parameters)
         {
             MethodInfo method = instance.GetType().GetMethod(methodName, BindingFlags.Instance | BindingFlags.Public);

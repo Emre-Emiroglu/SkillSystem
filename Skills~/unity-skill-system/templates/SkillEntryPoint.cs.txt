@@ -1,0 +1,38 @@
+using SkillSystem.Runtime.Data;
+using SkillSystem.Runtime.Managers;
+using UnityEngine;
+using VContainer.Unity;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// VContainer entry point that initializes SkillManager and every skill in Resources/SkillSystem.
+    /// Register in a LifetimeScope with builder.RegisterEntryPoint&lt;SkillEntryPoint&gt;().AsSelf();
+    /// </summary>
+    public sealed class SkillEntryPoint : IInitializable
+    {
+        #region Constants
+        private const string ResourcesSkillDataFolder = "SkillSystem";
+        #endregion
+
+        #region Core
+        public void Initialize()
+        {
+            SkillManager.InitializeManager();
+
+            foreach (SkillData data in Resources.LoadAll<SkillData>(ResourcesSkillDataFolder))
+            {
+                if (string.IsNullOrWhiteSpace(data.SkillName))
+                    continue;
+
+                SkillManager.InitializeSkill(data.SkillName);
+
+                if (!SkillManager.TryGetSkill(data.SkillName, out _, out _))
+                    Debug.LogWarning($"SkillEntryPoint: no '{data.SkillName}Skill' class for asset '{data.name}'.");
+            }
+
+            // TODO: restore saved skill states here with SkillManager.ChangeSkillState(name, state).
+        }
+        #endregion
+    }
+}

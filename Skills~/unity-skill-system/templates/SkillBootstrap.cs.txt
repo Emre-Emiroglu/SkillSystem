@@ -1,0 +1,62 @@
+using SkillSystem.Runtime.Data;
+using SkillSystem.Runtime.Managers;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Initializes SkillManager and every skill in Resources/SkillSystem once, before other scripts run.
+    /// Put it on an object in the first scene.
+    /// </summary>
+    [DefaultExecutionOrder(-100)]
+    [DisallowMultipleComponent]
+    public sealed class SkillBootstrap : MonoBehaviour
+    {
+        #region Constants
+        private const string ResourcesSkillDataFolder = "SkillSystem";
+        #endregion
+
+        #region Fields
+        private static bool _isInitialized;
+        #endregion
+
+        #region Core
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() => _isInitialized = false;
+        private void Awake()
+        {
+            if (_isInitialized)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            _isInitialized = true;
+
+            DontDestroyOnLoad(gameObject);
+
+            InitializeSkills();
+        }
+        #endregion
+
+        #region Executes
+        private static void InitializeSkills()
+        {
+            SkillManager.InitializeManager();
+
+            foreach (SkillData data in Resources.LoadAll<SkillData>(ResourcesSkillDataFolder))
+            {
+                if (string.IsNullOrWhiteSpace(data.SkillName))
+                    continue;
+
+                SkillManager.InitializeSkill(data.SkillName);
+
+                if (!SkillManager.TryGetSkill(data.SkillName, out _, out _))
+                    Debug.LogWarning($"SkillBootstrap: no '{data.SkillName}Skill' class for asset '{data.name}'.");
+            }
+
+            // TODO: restore saved skill states here with SkillManager.ChangeSkillState(name, state).
+        }
+        #endregion
+    }
+}
