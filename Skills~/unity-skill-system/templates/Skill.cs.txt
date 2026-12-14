@@ -1,0 +1,31 @@
+using SkillSystem.Runtime.Data;
+using SkillSystem.Runtime.Enums;
+using UnityEngine.Scripting;
+
+namespace SkillSystem.Runtime.Skills
+{
+    [Preserve]
+    public sealed class __NAME__Skill : BaseSkill<__NAME__Data>
+    {
+        #region Getters
+        public SkillState State => SkillState;
+        public bool IsUnlocked => SkillState == SkillState.Unlocked;
+        #endregion
+
+        #region Core
+        public override void Initialize(__NAME__Data skillData)
+        {
+            base.Initialize(skillData);
+
+            // TODO: __NAME__Skill initialize logic here
+        }
+
+        public override void ChangeState(SkillState newSkillState)
+        {
+            base.ChangeState(newSkillState);
+
+            // TODO: __NAME__Skill change state logic here
+        }
+        #endregion
+    }
+}
