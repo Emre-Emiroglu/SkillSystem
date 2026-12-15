@@ -1,6 +1,6 @@
 {
   "name": "com.emreemiroglu.skillsystem",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "displayName": "SkillSystem",
   "description": "SkillSystem is a fully modular, data-driven, editor-assisted skill framework for Unity. Ships with an AI agent skill.",
   "author": {
